@@ -1,4 +1,5 @@
 map {host} {sitemap_site} {
+	tsrv.pw tsrv.pw
 	importtal.dk importtal.dk
 	www.importtal.dk importtal.dk
 	danmarkistatestik.dk danmarkistatestik.dk

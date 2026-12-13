@@ -29,3 +29,28 @@ route @public_sitemap {
 		root /etc/caddy/sites/sitemaps/{sitemap_site}
 	}
 }
+
+# Shared public notices and contact information, including when JavaScript is off.
+header {
+	Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+	X-Content-Type-Options nosniff
+	X-Frame-Options DENY
+	-Server
+}
+route /.well-known/security.txt {
+	header Content-Type "text/plain; charset=utf-8"
+	rewrite * /security.txt
+	file_server {
+		root /etc/caddy/sites
+	}
+}
+@notice path /privacy /privacy/ /privacy/en /privacy/en/ /privacy/style.css
+route @notice {
+	rewrite /privacy /privacy/da.html
+	rewrite /privacy/ /privacy/da.html
+	rewrite /privacy/en /privacy/en.html
+	rewrite /privacy/en/ /privacy/en.html
+	file_server {
+		root /etc/caddy/sites
+	}
+}

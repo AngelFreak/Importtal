@@ -22,7 +22,7 @@ function companies(){
  $('csv').disabled=!cards.length
 
 
- $('result').innerHTML=cards.length?`<p class="caption">${scopeNote()}</p><div class="recent">${cards.map(([y,name,place,group,goods,note,source,label,extra])=>`<article><div class="flex"><small>${goods}</small><strong>${y}</strong></div><h2>${name}</h2><span>${place}</span><p>${note}</p><div class="filters">${external(source,label)}${extra?external(extra,extra===fishNews?'FiskerForum · 01.10.2025':t('Virksomhed','Company')):`<a href="${url('ports')}">${t('Havnetal','Port data')}</a>`}</div></article>`).join('')}</div>`:`<p>${t('Ingen resultater.','No results.')} <button onclick="companyYear=q=sector='';render()">${t('Ryd filtre','Clear filters')}</button></p>`
+ $('result').innerHTML=cards.length?`<p class="caption">${scopeNote()}</p><div class="recent">${cards.map(([y,name,place,group,goods,note,source,label,extra])=>`<article><div class="flex"><small>${goods}</small><strong>${y}</strong></div><h2>${name}</h2><span>${place}</span><p>${note}</p><div class="filters">${external(source,label)}${extra?external(extra,extra===fishNews?'FiskerForum · 01.10.2025':t('Virksomhed','Company')):`<a href="${url('ports')}">${t('Havnetal','Port data')}</a>`}</div></article>`).join('')}</div>`:`<p>${t('Ingen resultater.','No results.')} <button data-action="resetAll">${t('Ryd filtre','Clear filters')}</button></p>`
  $('result').innerHTML+=`<p class="foot"><a href="${url('energy')}&tab=shipping">${t('Se også Fayard og Seapeak under skibsfart og service','See also Fayard and Seapeak under shipping and services')}</a></p>`
 }
 function downloadProfiles(){

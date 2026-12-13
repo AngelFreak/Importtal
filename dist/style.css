@@ -88,3 +88,5 @@ html{scrollbar-gutter:stable}
 }
 .trade .row>span:first-child{min-width:0;overflow-wrap:anywhere}
 @media screen and (min-width:761px){.hero img{top:0;bottom:0;margin-block:auto;transform:none;width:min(51%,600px)}}
+
+footer{flex-wrap:wrap;padding-bottom:48px}.legal{display:flex;gap:12px 24px;flex-wrap:wrap;flex-basis:100%}.legal a{color:var(--green);text-decoration:underline;text-underline-offset:4px;padding-block:6px}

@@ -31,7 +31,7 @@ function energyCases(){
 }
 function energy(){
  const tabs={imports:t('Direkte import','Direct imports'),supply:t('Forsyningsveje','Supply routes'),trading:t('Gashandel','Gas trading'),shipping:t('Skibsfart og virksomheder','Shipping and companies')}
- $('options').innerHTML=`<div class="filters tabs dataModes">${Object.entries(tabs).map(([v,l])=>`<button aria-pressed="${v===energyTab}" onclick="switchEnergy('${v}')">${l}</button>`).join('')}</div>`
+ $('options').innerHTML=`<div class="filters tabs dataModes">${Object.entries(tabs).map(([v,l])=>`<button aria-pressed="${v===energyTab}" data-action="energy" data-value="${v}">${l}</button>`).join('')}</div>`
  if(energyTab==='trading'){
  $('result').innerHTML=`<aside>${t('Ingen dansk køber af russisk gas er bekræftet i de gennemgåede kilder for 2025 og 2026. Transport og service behandles særskilt under skibsfart.','The sources reviewed for 2025 and 2026 identify no confirmed Danish buyer of Russian gas. Shipping and maintenance are covered separately under Shipping and companies.')}</aside><div class="recent">${gasEvidence().map(([title,date,note,source,label])=>`<article><small>${date}</small><h2>${title}</h2><p>${note}</p><div class="filters">${external(source,label)}</div></article>`).join('')}</div>`
  return
@@ -51,7 +51,7 @@ function energy(){
  }
  const codes=fuelLabels(),months=Object.keys(fuelData).filter(m=>m.startsWith(fuelYear))
  const sum=(c,b)=>months.reduce((a,m)=>a+fuelData[m][c][b],0)
- $('result').innerHTML=`<div class="filters tabs">${[2026,2025,2024,2023,2022].map(y=>`<button aria-pressed="${y===fuelYear}" onclick="fuelYear=${y};energy()">${time(y)}</button>`).join('')}</div>
+ $('result').innerHTML=`<div class="filters tabs">${[2026,2025,2024,2023,2022].map(y=>`<button aria-pressed="${y===fuelYear}" data-action="fuelYear" data-value="${y}">${time(y)}</button>`).join('')}</div>
  <p class="caption">${t('Rusland som handelspartner · 1.000 kr.','Russia as trading partner · DKK thousands')} · ${time(fuelYear)}</p>
  <div class="fuelScroll"><table><thead><tr><th>${t('Energikilde','Energy source')}</th><th>${t('Grænsepassage','Border crossing')}</th><th>${t('Ejerskifte','Change of ownership')}</th></tr></thead><tbody>${['33','34','32','35'].map(c=>`<tr><th>${codes[c]} <span>SITC ${c}</span></th><td>${fmt(sum(c,'GP'))}</td><td>${fmt(sum(c,'ES'))}</td></tr>`).join('')}</tbody></table></div>
  <p class="foot">${fuelScope()} ${external(energyDataURL,'Danmarks Statistik · SITC2R4')}</p>

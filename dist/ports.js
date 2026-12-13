@@ -17,11 +17,11 @@ function ports(){
  const list=items.filter(r=>r[1]===code).sort((a,b)=>b[3].localeCompare(a[3]))
  return {name:list[0][0],code,list,tonnes:list.reduce((s,r)=>s+r[4],0),cargo:cargoName(list[0][2])}
  }).sort((a,b)=>b.tonnes-a.tonnes)
- $('options').innerHTML=portSwitch()+`<div class="filters tabs">${[2026,2025,2024,2023,2022].map(y=>`<button aria-pressed="${year===y}" onclick="year=${y};ports()">${y}</button>`).join('')}</div>
+ $('options').innerHTML=portSwitch()+`<div class="filters tabs">${[2026,2025,2024,2023,2022].map(y=>`<button aria-pressed="${year===y}" data-action="portYear" data-value="${y}">${y}</button>`).join('')}</div>
  <p class="caption">${portPeriod(year)} · ${t('Fra russiske havne til danske havne','From Russian ports to Danish ports')} · ${t('Bruttovægt i ton','Gross weight in tonnes')}</p>`
  headers=[t('Havn','Port'),t('Godstype','Cargo'),t('I alt (ton)','Total (tonnes)'),t('Kvartaler med data','Reported quarters')]
  rows=records.map(r=>[r.name,r.cargo,r.tonnes,r.list.map(x=>x[3].slice(-2)).join(', ')])
- $('result').innerHTML=`<div class="table trade ports"><div class="row heading">${headers.map(h=>'<span>'+h+'</span>').join('')}</div>${rows.map((r,i)=>`<button class="row" onclick="portDetail(${i})">${r.map((v,j)=>`<span data-label="${headers[j]}">${j===2?fmt(v):v}</span>`).join('')}<span class="chev">›</span></button>`).join('')}</div>
+ $('result').innerHTML=`<div class="table trade ports"><div class="row heading">${headers.map(h=>'<span>'+h+'</span>').join('')}</div>${rows.map((r,i)=>`<button class="row" data-action="portDetail" data-value="${i}">${r.map((v,j)=>`<span data-label="${headers[j]}">${j===2?fmt(v):v}</span>`).join('')}<span class="chev">›</span></button>`).join('')}</div>
  <p class="foot">${portNote()} ${t('Vælg en havn for at se kvartalstal. Første hele kvartal efter 24. februar 2022 er andet kvartal.','Select a port for quarterly data. Q2 is the first full quarter after 24 February 2022.')} ${external(euro,'Eurostat · MAR_GO_QM_DK')}</p>
  ${year===2026?`<article class="portcard"><small>${t('VIRKSOMHED OG HAVN','COMPANY AND PORT')}</small><h2>NLMK DanSteel A/S</h2>
  <p>${t('Danwatch beskriver stålværkets egen havn i Frederiksværk. I december 2026 omtalte Daily Northern med henvisning til DR fortsatte stålleverancer fra Rusland. Godset blev lastet i russiske havne ved Den Finske Bugt. De 246.000 ton er havnens samlede godsmængde fra russiske havne i første halvår. Virksomhedens købsværdi og antal køb er ukendte.','Danwatch identifies the mill’s own harbour in Frederiksværk. In December 2026 Daily Northern, citing DR, reported continued steel deliveries from Russia. The cargo was loaded at Russian ports on the Gulf of Finland. The 246,000 tonnes represent the port’s total inbound cargo from Russian ports in the first half. Company purchase value and count are unknown.')}</p>
@@ -39,7 +39,7 @@ function areaText(code,q){
  return parts.map(([n,v])=>area(n)+(parts.length>1?' ('+fmt(v)+' t)':'')).join(' · ')
 }
 function portSwitch(){
- return `<div class="filters tabs dataModes"><button aria-pressed="${!annual}" onclick="annual=false;ports()">${t('Kvartaler · Eurostat','Quarterly · Eurostat')}</button><button aria-pressed="${annual}" onclick="annual=true;ports()">${t('Hele år · Danmarks Statistik','Full years · Statistics Denmark')}</button></div>`
+ return `<div class="filters tabs dataModes"><button aria-pressed="${!annual}" data-action="quarterly">${t('Kvartaler · Eurostat','Quarterly · Eurostat')}</button><button aria-pressed="${annual}" data-action="annual">${t('Hele år · Danmarks Statistik','Full years · Statistics Denmark')}</button></div>`
 }
 function annualNote(){
  return t('SKIB44 viser gods losset fra russiske havne i hele kalenderår. 2022 omfatter også tiden før 24. februar. Afrunding kan give små forskelle. Læg ikke tallene sammen med Eurostats kvartalstal. Havnens navn identificerer ikke køberen.','SKIB44 covers cargo unloaded from Russian ports for full calendar years. 2022 includes dates before 24 February. Figures are rounded. Do not add them to Eurostat quarterly totals. A port name does not identify the buyer.')
@@ -49,9 +49,9 @@ function annualPorts(){
  records=skib.filter(([name,y])=>name!=='SEAPORTS TOTAL'&&y===annualYear).sort((a,b)=>b[2]-a[2])
  headers=[t('Havn','Port'),t('År','Year'),t('Losset (ton)','Unloaded (tonnes)'),t('Andel','Share')]
  rows=records.map(([name,y,v])=>[name,y,v,fmt(v/total*100,1)+'%'])
- $('options').innerHTML=portSwitch()+`<div class="filters tabs">${[2025,2024,2023,2022].map(y=>`<button aria-pressed="${y===annualYear}" onclick="annualYear=${y};ports()">${y}</button>`).join('')}</div>
+ $('options').innerHTML=portSwitch()+`<div class="filters tabs">${[2025,2024,2023,2022].map(y=>`<button aria-pressed="${y===annualYear}" data-action="annualYear" data-value="${y}">${y}</button>`).join('')}</div>
  <p class="caption">${annualYear} · ${records.length} ${t('havne med registreret gods','ports with recorded cargo')} · ${fmt(total)} ${t('ton i alt','tonnes total')}</p><aside>${annualNote()}</aside>`
- $('result').innerHTML=`<div class="table trade ports"><div class="row heading">${headers.map(h=>'<span>'+h+'</span>').join('')}</div>${rows.map((r,i)=>`<button class="row" onclick="annualDetail(${i})">${r.map((v,j)=>`<span data-label="${headers[j]}">${j===2?fmt(v):v}</span>`).join('')}<span class="chev">›</span></button>`).join('')}</div><p class="foot">${external(annualSource,'Danmarks Statistik · SKIB44 (CSV)')} · ${t('Vælg en havn for at se alle år med registreret gods.','Select a port to see all years with recorded cargo.')}</p>`
+ $('result').innerHTML=`<div class="table trade ports"><div class="row heading">${headers.map(h=>'<span>'+h+'</span>').join('')}</div>${rows.map((r,i)=>`<button class="row" data-action="annualDetail" data-value="${i}">${r.map((v,j)=>`<span data-label="${headers[j]}">${j===2?fmt(v):v}</span>`).join('')}<span class="chev">›</span></button>`).join('')}</div><p class="foot">${external(annualSource,'Danmarks Statistik · SKIB44 (CSV)')} · ${t('Vælg en havn for at se alle år med registreret gods.','Select a port to see all years with recorded cargo.')}</p>`
 }
 function annualDetail(i){
  const name=records[i][0]

@@ -1,0 +1,4 @@
+Contact: mailto:site@tsrv.pw
+Expires: 2027-12-01T00:00:00Z
+Preferred-Languages: da, en
+Policy: https://tsrv.pw/compliance/#report

@@ -52,6 +52,8 @@ tmp = io.BytesIO()
 font.save(tmp)
 font = TTFont(tmp, recalcTimestamp=False)
 characters = character_set("".join(data.decode() for data in files.values()))
+types[".ico"] = "image/x-icon"
+files["favicon.ico"] = (src / "favicon.ico").read_bytes()
 files["inter.woff2"] = subset_font(font, characters)
 
 

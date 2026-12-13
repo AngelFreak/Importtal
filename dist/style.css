@@ -47,3 +47,44 @@ dialog a{overflow-wrap:anywhere}
 #result>aside+.recent{margin-top:22px}
 @media(min-width:761px) and (max-width:1070px){nav{gap:13px;font-size:.875rem;margin-left:1%}.brand{font-size:1.19rem}.lang button{padding:7px}.wrap{width:96%}}
 @media(max-width:760px){.fuelScroll th,.fuelScroll td{padding:12px 6px;font-size:.85rem;overflow-wrap:anywhere}.fuelScroll thead th{font-size:.77rem}.fuelScroll table{table-layout:fixed}.fuelScroll th:first-child{width:39%}}
+
+/* Reserve the vessel's intrinsic ratio and keep navigation aligned. */
+html{scrollbar-gutter:stable}
+.hero img{height:auto;aspect-ratio:640/330}
+.compare{display:inline-block;margin-top:22px;font-weight:650;color:#006e62}
+.compare:hover{text-decoration:underline}
+.chartHead,.comparison,.plotKey,.columns,.columns button{display:flex;align-items:center}
+.chartHead{margin:30px 0 20px;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.chartHead h1{margin:0;font-size:clamp(2rem,4vw,2.7rem)}
+.comparison{background:#f0f8f7;border:1px solid #d5e7e5;border-radius:16px;padding:32px;gap:5%}
+.insight{width:29%}
+.insight strong{display:block;font-size:clamp(1.6rem,3vw,2.35rem);letter-spacing:-.05em;margin:10px 0}
+.insight p{font-size:.94rem;margin:0}
+.insight p b{color:#006e62}
+.plot{flex:1;min-width:0}
+.plotKey{gap:15px;font-size:.88rem;color:#355360}
+.plotKey span:first-child{margin-left:auto}
+.plotKey span:before{content:'';display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:2px;background:#95b9c9}
+.plotKey span:last-child:before{background:#00796e}
+.columns{position:relative;margin:24px 0 25px 34px;align-items:stretch;height:146px;border-block:1px solid #bed6d6;background:linear-gradient(transparent 49.6%,#d1e4e3 49.6% 50.4%,transparent 50.4%)}
+.scale{position:absolute;right:calc(100% + 8px);top:-8px;bottom:-8px;display:flex;flex-direction:column;justify-content:space-between;text-align:right}
+.columns button{position:relative;flex:1;align-items:flex-end;justify-content:center;gap:4%}
+.columns i{background:#95b9c9;width:32%;max-width:22px;border-radius:3px 3px 0 0}
+.columns i+i{background:#00796e}
+.columns button:hover{background:#d8ece8}
+.columns button span{position:absolute;top:calc(100% + 6px)}
+.columns{font-size:.79rem;color:#385663}
+@media(max-width:850px){.comparison{display:block;padding:18px}.insight{width:auto;margin-bottom:22px}.insight strong{margin:4px 0}.columns{font-size:.7rem;margin-left:25px;height:118px}.plotKey{gap:7px;font-size:.78rem}.chartHead{margin-top:20px}.chartHead select{font-size:.9rem} }
+@media(max-width:380px){.columns button span{font-size:.58rem}.comparison{padding:12px}}
+@media(max-width:760px){.hero img{top:auto}}
+@media screen and (max-width:470px){
+ nav{display:grid;grid-template-columns:1.3fr 1fr .8fr;gap:0 6px;justify-items:start}
+ nav a,nav button{min-height:40px}
+ .columns button span{font-size:.67rem}
+}
+@media screen and (max-width:390px){
+ .columns button:nth-child(odd) span{top:calc(100% + 21px)}
+ .columns{margin-bottom:40px}
+}
+.trade .row>span:first-child{min-width:0;overflow-wrap:anywhere}
+@media screen and (min-width:761px){.hero img{top:0;bottom:0;margin-block:auto;transform:none;width:min(51%,600px)}}

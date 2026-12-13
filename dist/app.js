@@ -1,5 +1,5 @@
 const $=s=>document.getElementById(s),params=new URLSearchParams(location.search)
-let en=params.get('lang')==='en',page=['directory','ports','trade','energy'].includes(params.get('page'))?params.get('page'):/\/directory(?:\.html)?\/?$/.test(location.pathname)?'directory':'home',year=2026,view='c',q='',sector='',rows=[],headers=[],records=[]
+let en=params.get('lang')==='en',page=['directory','ports','trade','energy'].includes(params.get('page'))?params.get('page'):/\/directory(?:\.html)?\/?$/.test(location.pathname)?'directory':'home',year=2026,view='m',q='',sector='',rows=[],headers=[],records=[]
 const t=(da,eng)=>en?eng:da,loc=()=>t('da-DK','en-GB'),fmt=(x,n=0)=>x==null?'—':x.toLocaleString(loc(),{minimumFractionDigits:n,maximumFractionDigits:n})
 const labels={
 c72:'Jern og stål|Iron and steel',c03:'Fisk og skaldyr|Fish and seafood',c28:'Uorganiske kemikalier|Inorganic chemicals',c75:'Nikkel og nikkelvarer|Nickel and articles',c95:'Legetøj, spil og sport|Toys, games and sports',c21:'Diverse fødevarer|Miscellaneous food preparations',c62:'Beklædning, ikke strikket|Clothing, non-knit',c61:'Strikket beklædning|Knit apparel',c87:'Køretøjer og dele|Vehicles and parts',c96:'Diverse færdigvarer|Miscellaneous manufactures',cXX:'Øvrige kategorier|Other categories',
@@ -12,12 +12,13 @@ const directory=()=>t('Virksomhedsregister','Company directory')
 function render(){
  document.documentElement.lang=t('da','en')
  const home=page==='home',trade=page==='trade'
- const title=page==='energy'?t('Energi og Rusland','Energy and Russia'):page==='ports'?t('Danske havne','Danish ports'):home?t('Import fra Rusland i 2026','Imports from Russia in 2026'):trade?t('Import fra Rusland','Imports from Russia'):directory()
+ const title=page==='energy'?t('Energi og Rusland','Energy and Russia'):page==='ports'?t('Danske havne','Danish ports'):home?t('Import fra Rusland i 2026','Imports from Russia in 2026'):trade?t('Importstatistik','Import statistics'):directory()
  document.title=title+' · Importtal'
  $('root').innerHTML=`<header><div class="wrap flex"><a href="${url('home')}" class="brand"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36"><path fill="#008878" d="M1 9L18 1l17 8-17 8ZM1 17l5-2.5L18 20l12-5.5 5 2.5-17 8Z"/><path fill="#123545" d="M1 25l5-2.5L18 28l12-5.5 5 2.5-17 8Z"/></svg>Importtal</a><nav>${link('home',t('Top 10','Top 10'))}${link('energy',t('Energi','Energy'))}${link('ports',t('Havne','Ports'))}${link('directory',t('Virksomheder','Companies'))}${link('trade',t('Statistik','Trade data'))}<button onclick="method()">${t('Kilder','Sources')}</button></nav><div class="lang">${['DA','EN'].map((l,i)=>`<button aria-pressed="${en===!!i}" onclick="language(${i})">${l}</button>`).join('')}</div></div></header>
-${['ports','directory','energy'].includes(page)?`<div class="wrap"><h1 class="compact">${title}</h1></div>`:`<section><div class="wrap hero"><img src="ship.svg" alt=""><div><small><i></i>${t('DANMARK','DENMARK')} &nbsp; / &nbsp; ${t('RUSLAND','RUSSIA')}</small><h1>${title}</h1><p>${home?t('Danmarks vareimport fra Rusland fra januar til oktober 2026.','Danish imports of goods from Russia from January through October 2026.'):t('Værdien og vægten af varer, der krydsede den danske grænse fra Rusland.','Value and weight of goods that crossed the Danish border from Russia.')}</p>
-<div class="metrics">${home?`<a href="${url('trade')}"><span>${t('Samlet importværdi','Total import value')}</span><strong>${fmt(stats.total[0]/1e9,3)} ${t('mia. kr.','bn DKK')}</strong></a><a href="${url('trade')}"><span>${t('Samlet vægt','Total weight')}</span><strong>${fmt(stats.total[1]/1000)} ${t('ton','tonnes')}</strong></a>`:[2026,2025].map(y=>`<a href="${url('trade')}&year=${y}"><span>${t('Samlet import','Total imports')} · ${y===2025?'2025':t('jan.–okt. 2026','Jan–Oct 2026')}</span><strong>${fmt(historyData[y][0]/1e9,3)} ${t('mia. kr.','bn DKK')}</strong></a>`).join('')}</div></div></div></section>`}
-<div class="wrap content">${home?`<aside>${icon('M12 11v5m0-9v.4M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0')}<div><b>${t('Om tallene','About the data')}</b> · ${t('Listen viser varer efter værdi. Danmarks Statistik oplyser ikke de enkelte virksomheders køb i denne tabel.','The list ranks products by value. Statistics Denmark’s table does not identify individual buyers.')} <a href="${url('ports')}">${t('Se havnetal for 2026','See 2026 port data')}</a> · <a href="${url('energy')}">${t('Olie og gas','Oil and gas')}</a></div></aside>` : ''}<div class="flex toolbar"><h2>${home?t('Top 10 varer efter værdi','Top 10 products by value'):trade?t('Nationale importtal','National imports'):page==='energy'?t('Olie, gas, kul og el','Oil, gas, coal and electricity'):page==='ports'?t('Gods fra russiske havne','Cargo from Russian ports'):t('Søg i registret','Search directory')}</h2>
+${trade?'<div class="wrap" id="analysis"></div>':!home?`<div class="wrap"><h1 class="compact">${title}</h1></div>`:`<section><div class="wrap hero"><img src="ship.svg" width="640" height="330" fetchpriority="high" alt=""><div><small><i></i>${t('DANMARK','DENMARK')} &nbsp; / &nbsp; ${t('RUSLAND','RUSSIA')}</small><h1>${title}</h1><p>${t('De ti største importvarer målt på værdi fra januar til oktober.','The ten leading products by import value from January through October.')}</p>
+<div class="metrics"><a href="${url('trade')}"><span>${t('Samlet importværdi','Total import value')}</span><strong>${fmt(stats.total[0]/1e9,3)} ${t('mia. kr.','bn DKK')}</strong></a><a href="${url('trade')}"><span>${t('Samlet vægt','Total weight')}</span><strong>${fmt(stats.total[1]/1000)} ${t('ton','tonnes')}</strong></a></div>
+<a class="compare" href="${url('trade')}">${t('Sammenlign med sidste år','Compare with last year')} →</a></div></div></section>`}
+<div class="wrap content">${home?`<aside>${icon('M12 11v5m0-9v.4M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0')}<div><b>${t('Om tallene','About the data')}</b> · ${t('Listen viser varer efter værdi. Danmarks Statistik oplyser ikke de enkelte virksomheders køb i denne tabel.','The list ranks products by value. Statistics Denmark’s table does not identify individual buyers.')} <a href="${url('ports')}">${t('Se havnetal for 2026','See 2026 port data')}</a> · <a href="${url('energy')}">${t('Olie og gas','Oil and gas')}</a></div></aside>` : ''}<div class="flex toolbar"><h2>${home?t('Top 10 varer efter værdi','Top 10 products by value'):trade?t('Tal i detaljer','Detailed data'):page==='energy'?t('Olie, gas, kul og el','Oil, gas, coal and electricity'):page==='ports'?t('Gods fra russiske havne','Cargo from Russian ports'):t('Søg i registret','Search directory')}</h2>
 <div class="actions">${home?`<a class="btn" target="_blank" rel="noopener" href="${url('directory')}">${openIcon}${t('Virksomheder','Companies')}</a>`:''}<button class="btn filled" id="csv" onclick="exportRows()">${download}${page==='directory'?t('Profiler CSV','Profiles CSV'):t('Hent CSV','Export CSV')}</button></div></div>
 <div id="options"></div><div id="result"></div>
 <footer><button onclick="about()">${t('Om Importtal','About Importtal')}</button><span>Importtal · ${t('Opdateret 11. december 2026','Updated 11 December 2026')}</span> <button onclick="method()">${t('Kilder og metode','Sources and methodology')}</button></footer></div>`
@@ -49,9 +50,26 @@ function table(cells){
 const time=y=>y==2026?t('Jan.–okt. 2026','Jan–Oct 2026'):y==2022?t('Mar.–dec. 2022','Mar–Dec 2022'):String(y)
 function change(a,b){return b?(a>b?'+':'')+fmt(100*(a/b-1),1)+'%':'—'}
 function national(){
- const tabs={c:t('Kategorier','Categories'),p:t('Top 10 varer','Top 10 products'),m:t('Måneder','Months'),h:t('Historik','History')}
- $('options').innerHTML=`<div class="filters tabs">${Object.entries(tabs).map(([v,l])=>`<button aria-pressed="${v===view}" onclick="view='${v}';national()">${l}</button>`).join('')}${view==='h'?'':`<select aria-label="${t('Periode','Period')}" onchange="year=+this.value;national()">${[2026,2025].map(y=>`<option value="${y}" ${year===y?'selected':''}>${time(y)}</option>`).join('')}</select>`}</div>`
+ const tabs={m:t('Måneder','Months'),c:t('Kategorier','Categories'),p:t('Varekoder','Product codes'),h:t('Historik','History')}
  const d=year===2026?stats:prev
+ const months=Object.keys(d).filter(k=>k.startsWith('m')).sort()
+ const max=Math.ceil(Math.max(...months.flatMap(k=>[d[k][0],d[k][2]]))/1e8)*1e8
+ const inMillions=n=>fmt(n/1e6,1)
+ const unit=t('mio. kr.','m DKK')
+ const month=k=>new Date(year,+k.slice(1)-1,1).toLocaleString(loc(),{month:'short'}).replace('.','')
+ const period=t('Sammenligningsperiode','Comparison period')
+ $('analysis').innerHTML=`<div class="chartHead"><h1>${t('Importstatistik','Import statistics')}</h1>
+ <select aria-label="${period}" onchange="year=+this.value;national()">${[2026,2025].map(y=>`<option value="${y}" ${year===y?'selected':''}>${time(y)}</option>`).join('')}</select></div>
+ <div class="comparison"><div class="insight"><b>${t('Vareimport fra Rusland','Goods imports from Russia')}</b>
+ <strong>${fmt(d.total[0]/1e9,3)} ${t('mia. kr.','bn DKK')}</strong>
+ <p><b>${change(d.total[0],d.total[2])}</b> ${t('i forhold til samme periode i','compared with the same period in')} ${year-1}</p></div>
+ <div class="plot"><div class="plotKey">${t('Pr. måned i mio. kr.','Monthly, million DKK')} <span>${year-1}</span><span>${year}</span></div>
+ <div class="columns"><div class="scale"><span>${max/1e6}</span><span>${max/2e6}</span><span>0</span></div>
+ ${months.map(k=>{const [now,,before]=d[k],text=month(k)+' · '+(year-1)+': '+inMillions(before)+' · '+year+': '+inMillions(now)+' '+unit
+ return `<button aria-label="${text}" title="${text}" onclick="show('${month(k)} · ${unit}', '<p>${year-1} · ${inMillions(before)}</p><p>${year} · ${inMillions(now)}</p><strong>${change(now,before)}</strong>')"><i style="height:${before*100/max}%"></i><i style="height:${now*100/max}%"></i><span>${month(k)}</span></button>`}).join('')}</div></div></div>`
+ $('options').innerHTML=`<div class="filters tabs">${Object.entries(tabs).map(([v,l])=>`<button aria-pressed="${v===view}" onclick="view='${v}';national()">${l}</button>`).join('')}</div>`
+ const u=new URL(location.href)
+ u.searchParams.set('year',year);u.searchParams.set('view',view);history.replaceState(null,'',u)
  if(view==='h'){
  headers=[t('Periode','Period'),t('Importværdi (DKK)','Import value (DKK)'),t('Vægt (kg)','Weight (kg)')]
  records=Object.keys(historyData).reverse()
@@ -122,5 +140,6 @@ function saveCSV(lines,name){
 }
 $('modal').onclick=e=>{if(e.target===$('modal'))$('modal').close()}
 if(page==='energy'&&['supply','trading','shipping'].includes(params.get('tab')))energyTab=params.get('tab')
+if(page==='trade'&&['c','p','m','h'].includes(params.get('view')))view=params.get('view')
 if(page==='trade'&&params.get('year')==='2025')year=2025
 render()

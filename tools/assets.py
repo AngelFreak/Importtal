@@ -51,6 +51,7 @@ files["style.css"] = files["style.css"].replace(
 files["app.js"] = files["app.js"].replace(b'"ship.svg"', json.dumps(url("ship.svg")).encode())
 for name in ("index.html", "directory.html"):
     html = files[name].decode()
+    html = html.replace("</title>", f'</title><link rel="preload" href="{url("inter.woff2")}" as="font" type="font/woff2" crossorigin>')
     for asset in files:
         if asset.endswith((".css", ".js", ".svg")):
             html = re.sub(r'"/?' + re.escape(asset) + r'(?:\?v=\d+)?"', json.dumps(url(asset)), html)

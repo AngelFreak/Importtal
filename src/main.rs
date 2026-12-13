@@ -206,7 +206,13 @@ mod tests {
             .split('"')
             .filter(|s| s.starts_with('/') && s.len() > 1)
         {
-            assert!(lookup(path).unwrap().immutable);
+            match path {
+                "/_fjord/consent.js" => continue,
+                "/manifest.json" | "/apple-touch-icon.png" => {
+                    assert!(!lookup(path).unwrap().immutable)
+                }
+                _ => assert!(lookup(path).unwrap().immutable, "{path}"),
+            }
         }
         assert!(!lookup("/app.js").unwrap().immutable);
     }

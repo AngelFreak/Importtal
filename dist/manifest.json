@@ -1,0 +1,24 @@
+{
+  "id": "/",
+  "name": "Importtal",
+  "short_name": "Importtal",
+  "description": "Udforsk Danmarks import fra Rusland og søg i virksomhedsregistret.",
+  "lang": "da",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#00796e",
+  "background_color": "#eff9f7",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

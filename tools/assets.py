@@ -52,6 +52,9 @@ tmp = io.BytesIO()
 font.save(tmp)
 font = TTFont(tmp, recalcTimestamp=False)
 characters = character_set("".join(data.decode() for data in files.values()))
+types.update({".png": "image/png", ".json": "application/manifest+json"})
+for name in ('manifest.json', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png'):
+    files[name] = (src / name).read_bytes()
 types[".ico"] = "image/x-icon"
 files["favicon.ico"] = (src / "favicon.ico").read_bytes()
 files["inter.woff2"] = subset_font(font, characters)

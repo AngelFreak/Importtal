@@ -8,3 +8,6 @@
 User-agent: *
 Allow: /
 Crawl-delay: 5
+
+{{with placeholder "sitemap_site"}}Sitemap: https://{{.}}/sitemap.xml
+{{end}}

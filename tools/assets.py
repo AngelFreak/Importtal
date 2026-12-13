@@ -21,21 +21,38 @@ types = {
     ".txt": "text/plain; charset=utf-8", ".woff2": "font/woff2",
 }
 files = {p.name: p.read_bytes() for p in sorted(src.iterdir()) if p.suffix in types}
-font = TTFont(src / "inter.ttf")
+
+
+# Include dynamic numbers, locale separators, Danish text and future source characters.
+def character_set(text):
+    extra = "ÆØÅæøåÉéÄäÖöÜü“”‘’…–—−→↑↓↗€°\u00a0\u202f"
+    return set(range(32, 127)) | set(map(ord, text + text.upper() + text.lower() + extra))
+
+
+def subset_font(font, characters):
+    required = characters.intersection(font.getBestCmap())
+    options = subset.Options()
+    options.layout_features = ["kern", "liga", "clig", "calt", "locl", "mark", "mkmk", "ccmp", "tnum"]
+    sub = subset.Subsetter(options=options)
+    sub.populate(unicodes=required)
+    sub.subset(font)
+    font.flavor = "woff2"
+    buf = io.BytesIO()
+    font.save(buf)
+    encoded = buf.getvalue()
+    missing = required.difference(TTFont(io.BytesIO(encoded)).getBestCmap())
+    if missing:
+        raise ValueError(f"Missing characters in subset: {sorted(missing)}")
+    return encoded
+
+
+font = TTFont(src / "inter.ttf", recalcTimestamp=False)
 instantiateVariableFont(font, {"opsz": 14}, inplace=True)
 tmp = io.BytesIO()
 font.save(tmp)
-font = TTFont(tmp)
-chars = set("".join(data.decode() for data in files.values()))
-original = font.getBestCmap().keys() & set(map(ord, chars))
-sub = subset.Subsetter()
-sub.populate(unicodes=set(range(0x180)) | set(range(0x2000, 0x2070)) | {0x20ac} | original)
-sub.subset(font)
-assert original <= font.getBestCmap().keys()
-font.flavor = "woff2"
-buf = io.BytesIO()
-font.save(buf)
-files["inter.woff2"] = buf.getvalue()
+font = TTFont(tmp, recalcTimestamp=False)
+characters = character_set("".join(data.decode() for data in files.values()))
+files["inter.woff2"] = subset_font(font, characters)
 
 
 def digest(data):

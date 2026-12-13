@@ -45,7 +45,7 @@ Open [localhost:8080](http://127.0.0.1:8080/). Rebuild after changing files in [
 
 | Stage | Implementation |
 | --- | --- |
-| Prepare | [tools/assets.py](tools/assets.py) subsets Inter, generates WOFF2, fingerprints assets and creates Brotli and gzip variants when smaller. |
+| Prepare | [tools/assets.py](tools/assets.py) subsets Inter using the site content and Danish alphabet, generates WOFF2, fingerprints assets and creates Brotli and gzip variants when smaller. |
 | Serve | [Rust, Hyper and Tokio](src/main.rs) serve embedded bytes. Hashed URLs cache for a year. Stable URLs use ETags for revalidation. |
 | Deploy | The [Dockerfile](Dockerfile) copies one executable into a non-root `scratch` image. [Caddy](Caddyfile) handles certificates and routes requests to the private service. |
 

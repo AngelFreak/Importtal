@@ -1,14 +1,29 @@
 services:
   caddy:
-    build: .
+    image: caddy:2.11-alpine
     restart: unless-stopped
     ports:
       - "80:80"
       - "443:443"
       - "443:443/udp"
     volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./sites:/etc/caddy/sites:ro
       - caddy_data:/data
       - caddy_config:/config
+    networks: [frontend]
+
+  importtal:
+    build: .
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [frontend]
+
+networks:
+  frontend:
+    name: micro-sites
 
 volumes:
   caddy_data:

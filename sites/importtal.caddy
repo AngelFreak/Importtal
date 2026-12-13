@@ -1,0 +1,3 @@
+importtal.dk, www.importtal.dk {
+	reverse_proxy importtal:8080
+}

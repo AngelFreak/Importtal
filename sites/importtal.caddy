@@ -1,4 +1,5 @@
 importtal.dk, www.importtal.dk {
 	import *analytics.inc
+	import *robots.inc
 	reverse_proxy importtal:8080
 }

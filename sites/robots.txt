@@ -1,0 +1,10 @@
+# Search engines and responsible AI crawlers are welcome on public pages.
+# Please identify your crawler, cache responses, and avoid parallel requests.
+# Wait at least 5 seconds between requests. Honor Retry-After and back off
+# on 429 or 5xx responses. Avoid repeated queries for equivalent URLs.
+# Read-only access only. This policy does not authorize intrusive testing,
+# attempts to change data, or any activity that disrupts the service.
+
+User-agent: *
+Allow: /
+Crawl-delay: 5

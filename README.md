@@ -72,3 +72,9 @@ bash tools/bench.sh
 The script verifies both paths return identical Brotli bytes. It runs four rounds of 64,000 HTTP/2 requests per path with 32 concurrent workers, using loopback ports and temporary local certificates.
 
 </details>
+
+## Shared crawler policy
+
+The shared Caddy frontend serves [sites/robots.txt](sites/robots.txt) directly for public sites that include `import *robots.inc` alongside the reverse proxy. The same file applies to search engines and AI crawlers. It requests read-only behavior, caching, backoff and a five-second crawl interval. These are voluntary instructions. Crawlers vary in their support for `Crawl-delay`.
+
+Keep the policy and [route](sites/robots.inc) together in the frontend's mounted `sites/` directory. Only the exact `/robots.txt` route serves this file. The policy does not grant authorization for testing or access to private services.

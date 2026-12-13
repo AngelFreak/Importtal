@@ -1,84 +1,74 @@
+<div align="center">
+
 # Importtal
 
-One shared Caddy frontend routes domains to private Rust services on the
-`micro-sites` Docker network. Only Caddy publishes ports. It manages Let's
-Encrypt certificates, HTTP redirects, HTTP/2 and HTTP/3 for all sites.
-Importtal runs as a non-root, read-only scratch container on port 8080.
+**Explore Denmark’s imports from Russia, from individual products to monthly trade flows.**
 
-## Deploy the frontend and first site
+[Open Importtal](https://importtal.dk/) · [English edition](https://importtal.dk/?lang=en) · [Run locally](#run-locally) · [Hosting guide](docs/hosting.md)
 
-Point both importtal.dk and www.importtal.dk to the server. Verify public DNS
-and allow inbound TCP 80/443 and UDP 443. From the repository root run
+[![Importtal showing the cargo ship, total import value and weight, and the leading products by value](docs/preview.png)](https://importtal.dk/)
 
-```sh
-docker compose up -d --build
-docker compose logs --tail=100 caddy
-curl -I https://importtal.dk/
-curl -I https://www.importtal.dk/
-```
+</div>
 
-Keep this Compose project and its named volumes in place. The caddy_data
-volume holds certificate keys and ACME account state. Avoid bringing down the
-whole project when updating one site.
+## Explore the data
 
-After editing files in dist/, rebuild just the site with
-`docker compose up -d --build --no-deps importtal`.
+Start with the [Top 10](https://importtal.dk/) to see which goods account for the most spending. Open a row for its eight-digit commodity code, weight and share of the total. Switch to [Statistik](https://importtal.dk/?page=trade) to compare the same months a year apart.
 
-## Add another site
+| View | What you can investigate | Data in this repository |
+| --- | --- | --- |
+| [Trade](https://importtal.dk/?page=trade) | Monthly values, product categories and historical totals | [Current](dist/stats.js) · [Previous year](dist/prev.js) · [History](dist/history.js) |
+| [Energy](https://importtal.dk/?page=energy) | Oil, gas, coal and electricity, including the distinction between border crossings and changes of ownership | [Energy series and sources](dist/energy.js) |
+| [Ports](https://importtal.dk/?page=ports) | Cargo loaded at Russian ports and unloaded in Denmark | [Port records](dist/ports.js) |
+| [Companies](https://importtal.dk/?page=directory) | Company profiles with links to reports and reporting | [Directory](dist/data.js) |
 
-Start the next service in its own Compose project using a unique service name.
-This example assumes the new image listens on 0.0.0.0:8080. No host port is needed.
+Use **DA / EN** to switch languages and **Hent CSV / Export CSV** to download the current selection. Filtering and exports run in the browser.
 
-```yaml
-services:
-  example-site:
-    build: .
-    restart: unless-stopped
-    networks: [frontend]
+> [!NOTE]
+> The trade series starts in March 2022 and runs through October 2026. Both endpoint years are partial. Port volumes can overlap with national trade figures, so adding them together would double-count some goods.
 
-networks:
-  frontend:
-    external: true
-    name: micro-sites
-```
+### Sources
 
-Point its DNS at the same host. Add a file such as `sites/example.caddy` in
-this repository, replacing the example names with the actual domain and service.
+[Statistics Denmark KN8MEST](https://www.statbank.dk/KN8MEST) supplies the commodity figures. Energy and port views draw on [SITC2R4](https://www.statbank.dk/SITC2R4), [SKIB44](https://www.statbank.dk/SKIB44) and Eurostat. Open **Kilder** in each view for the relevant sources and definitions. The national tables do not identify individual buyers.
 
-```caddyfile
-example.org, www.example.org {
-    reverse_proxy example-site:8080
-}
-```
+## Run locally
 
-From this repository, validate and hot-reload the shared frontend.
+With Docker installed, run these commands from the repository root.
 
 ```sh
-docker compose exec caddy caddy validate --config /etc/caddy/Caddyfile &&
-docker compose exec caddy caddy reload --config /etc/caddy/Caddyfile
+docker build -t importtal:preview .
+docker run --rm -p 127.0.0.1:8080:8080 importtal:preview
 ```
 
-The shared network allows sites to reach one another. Keep databases on
-separate private networks. Use per-site networks attached to Caddy if isolation
-between sites is required.
+Open [localhost:8080](http://127.0.0.1:8080/). Rebuild after changing files in [dist/](dist/). The preview runs independently of the shared HTTPS frontend.
 
-## Build and test
+## How it works
 
-The Docker build runs tools/assets.py, embeds the resulting bytes into the
-Rust binary and copies only that executable to the runtime image. Inter retains
-variable weights with optical size fixed at 14. The subset includes Latin,
-punctuation and supported characters found in the source files. The original
-font and license stay in dist/. The license is served at /OFL.txt.
+| Stage | Implementation |
+| --- | --- |
+| Prepare | [tools/assets.py](tools/assets.py) subsets Inter, generates WOFF2, fingerprints assets and creates Brotli and gzip variants when smaller. |
+| Serve | [Rust, Hyper and Tokio](src/main.rs) serve embedded bytes. Hashed URLs cache for a year. Stable URLs use ETags for revalidation. |
+| Deploy | The [Dockerfile](Dockerfile) copies one executable into a non-root `scratch` image. [Caddy](Caddyfile) handles certificates and routes requests to the private service. |
 
-The generator rewrites this site's asset URLs with content hashes. Hashed
-resources are immutable for a year. HTML and stable URLs revalidate using
-representation-specific ETags. Brotli and gzip are generated only when smaller.
+The [hosting guide](docs/hosting.md) covers DNS, certificate storage, adding another site and reloading Caddy. Inter’s license is in [dist/OFL.txt](dist/OFL.txt).
 
-For local Rust tests, install Python 3 with fonttools 4.60.1 and brotli 1.1.0,
-then run `cargo test --locked`. The Docker build includes these Python dependencies.
+<details>
+<summary><strong>Run tests and benchmark HTTPS</strong></summary>
 
-Run `bash tools/bench.sh` with Docker, curl and hey on PATH. It compares
-the same Brotli homepage over local HTTPS with HTTP/2, directly through
-Caddy and through Caddy proxying to Rust. It checks the response bytes,
-uses 32 concurrent workers and alternates four 64,000-request runs per path.
-The benchmark uses temporary local certificates and loopback ports.
+For native tests, install a current Rust toolchain and Python 3 with venv support.
+
+```sh
+python3 -m venv target/venv
+. target/venv/bin/activate
+python -m pip install fonttools==4.60.1 brotli==1.1.0
+cargo test --locked
+```
+
+To compare Rust behind Caddy with direct Caddy file serving, install Docker, curl and [hey](https://github.com/rakyll/hey), then run the [benchmark](tools/bench.sh).
+
+```sh
+bash tools/bench.sh
+```
+
+The script verifies both paths return identical Brotli bytes. It runs four rounds of 64,000 HTTP/2 requests per path with 32 concurrent workers, using loopback ports and temporary local certificates.
+
+</details>

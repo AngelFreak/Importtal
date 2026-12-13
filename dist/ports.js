@@ -1,0 +1,59 @@
+const skib=[["SEAPORTS TOTAL", 2022, 1227000], ["SEAPORTS TOTAL", 2023, 469000], ["SEAPORTS TOTAL", 2024, 544000], ["SEAPORTS TOTAL", 2025, 552000], ["Avedøreværkets Havn", 2022, 5000], ["Københavns Havn", 2022, 18000], ["Stålvalseværkets Havn", 2022, 651000], ["Stålvalseværkets Havn", 2023, 431000], ["Stålvalseværkets Havn", 2024, 534000], ["Stålvalseværkets Havn", 2025, 552000], ["Køge Havn", 2022, 12000], ["Kalundborg Havn", 2022, 19000], ["Statoil-havnen", 2022, 73000], ["Stigsnæsværkets Havn", 2022, 62000], ["Rønne Havn", 2022, 8000], ["Odense Havn", 2022, 23000], ["Aabenraa Havn", 2023, 3000], ["Fredericia Havn", 2022, 9000], ["Kolding Havn", 2022, 81000], ["Kolding Havn", 2023, 35000], ["Kolding Havn", 2024, 10000], ["Vejle Havn", 2022, 33000], ["Randers Havn", 2022, 32000], ["Aarhus Havn", 2022, 50000], ["Aalborg Havn", 2022, 131000], ["Aalborg Portland Havn", 2022, 11000], ["Frederikshavn Havn", 2022, 8000]]
+const areas={"DK_0DKAAL2022-Q2": [[5, 5000]], "DK_0DKAAR2022-Q2": [[5, 5000]], "DK_0DKFRC2022-Q2": [[5, 4000]], "DK_0DKFDH2022-Q2": [[5, 8000]], "DK_0DKSVV2022-Q2": [[5, 36000], [6, 140000]], "DK_0DKSVV2022-Q3": [[5, 131000], [6, 22000]], "DK_0DKSVV2022-Q4": [[5, 105000]], "DK_0DKSVV2023-Q1": [[5, 74000], [6, 43000]], "DK_0DKSVV2023-Q2": [[5, 25000], [6, 94000]], "DK_0DKSVV2024-Q1": [[5, 29000], [6, 140000]], "DK_0DKSVV2024-Q2": [[5, 82000], [6, 55000]], "DK_0DKSVV2024-Q3": [[5, 103000]], "DK_0DKSVV2024-Q4": [[5, 124000]], "DK_0DKSVV2025-Q1": [[5, 140000]], "DK_0DKSVV2025-Q2": [[5, 180000]], "DK_0DKSVV2025-Q3": [[5, 71000]], "DK_0DKSVV2025-Q4": [[5, 162000]], "DK_0DKSVV2026-Q1": [[5, 170000]], "DK_0DKSVV2026-Q2": [[5, 76000]], "DK_0DKKAL2022-Q2": [[5, 7000]], "DK_0DKCPH2022-Q2": [[5, 8000]], "DK_0DKKOG2022-Q2": [[5, 6000]], "DK_0DKKOL2022-Q2": [[5, 39000]], "DK_0DKKOL2022-Q3": [[5, 4000]], "DK_0DKRAN2022-Q2": [[5, 16000]], "DK_0DKAAB2023-Q2": [[6, 2000]], "DK_0DKAAB2023-Q3": [[6, 2000]], "DK_0DKSVV2023-Q3": [[6, 94000]], "DK_0DKSVV2023-Q4": [[6, 100000]], "DK_0DKKOL2022-Q4": [[6, 5000]], "DK_0DKKOL2023-Q1": [[6, 12000]], "DK_0DKKOL2023-Q2": [[6, 11000]], "DK_0DKKOL2023-Q3": [[6, 7000]], "DK_0DKKOL2023-Q4": [[6, 4000]], "DK_0DKKOL2024-Q1": [[6, 3000]], "DK_0DKKOL2024-Q2": [[6, 7000]], "DK_0DKODE2022-Q2": [[6, 3000]], "DK_0DKODE2022-Q3": [[6, 3000]]}
+let annual=false,annualYear=2025
+const portData=[["Aabenraa", "DK_0DKAAB", "DBK_OTH", "2023-Q2", 2000], ["Aabenraa", "DK_0DKAAB", "DBK_OTH", "2023-Q3", 2000], ["Aalborg", "DK_0DKAAL", "OTH_FOR", "2022-Q2", 5000], ["Aarhus", "DK_0DKAAR", "DBK_OTH", "2022-Q2", 5000], ["Fredericia", "DK_0DKFRC", "DBK_OTH", "2022-Q2", 4000], ["Frederikshavn", "DK_0DKFDH", "OTH_FOR", "2022-Q2", 8000], ["Frederiksværk", "DK_0DKSVV", "OTH_IS", "2022-Q2", 175000], ["Frederiksværk", "DK_0DKSVV", "OTH_IS", "2022-Q3", 153000], ["Frederiksværk", "DK_0DKSVV", "OTH_IS", "2022-Q4", 105000], ["Frederiksværk", "DK_0DKSVV", "OTH_IS", "2023-Q1", 118000], ["Frederiksværk", "DK_0DKSVV", "OTH_IS", "2023-Q2", 119000], ["Frederiksværk", "DK_0DKSVV", "OTH_IS", "2023-Q3", 94000], ["Frederiksværk", "DK_0DKSVV", "OTH_IS", "2023-Q4", 100000], ["Frederiksværk", "DK_0DKSVV", "OTH_IS", "2024-Q1", 169000], ["Frederiksværk", "DK_0DKSVV", "OTH_IS", "2024-Q2", 138000], ["Frederiksværk", "DK_0DKSVV", "OTH_IS", "2024-Q3", 103000], ["Frederiksværk", "DK_0DKSVV", "OTH_IS", "2024-Q4", 124000], ["Frederiksværk", "DK_0DKSVV", "OTH_IS", "2025-Q1", 140000], ["Frederiksværk", "DK_0DKSVV", "OTH_IS", "2025-Q2", 180000], ["Frederiksværk", "DK_0DKSVV", "OTH_IS", "2025-Q3", 71000], ["Frederiksværk", "DK_0DKSVV", "OTH_IS", "2025-Q4", 162000], ["Frederiksværk", "DK_0DKSVV", "OTH_IS", "2026-Q1", 170000], ["Frederiksværk", "DK_0DKSVV", "OTH_IS", "2026-Q2", 76000], ["Kalundborg", "DK_0DKKAL", "OTH_FOR", "2022-Q2", 7000], ["København", "DK_0DKCPH", "OTH_FOR", "2022-Q2", 8000], ["Køge", "DK_0DKKOG", "DBK_OTH", "2022-Q2", 6000], ["Kolding", "DK_0DKKOL", "DBK_OTH", "2022-Q2", 39000], ["Kolding", "DK_0DKKOL", "DBK_OTH", "2022-Q3", 4000], ["Kolding", "DK_0DKKOL", "DBK_OTH", "2022-Q4", 5000], ["Kolding", "DK_0DKKOL", "DBK_OTH", "2023-Q1", 12000], ["Kolding", "DK_0DKKOL", "DBK_OTH", "2023-Q2", 11000], ["Kolding", "DK_0DKKOL", "DBK_OTH", "2023-Q3", 7000], ["Kolding", "DK_0DKKOL", "DBK_OTH", "2023-Q4", 4000], ["Kolding", "DK_0DKKOL", "DBK_OTH", "2024-Q1", 3000], ["Kolding", "DK_0DKKOL", "DBK_OTH", "2024-Q2", 7000], ["Odense", "DK_0DKODE", "LBK_OTH", "2022-Q2", 3000], ["Odense", "DK_0DKODE", "LBK_OTH", "2022-Q3", 3000], ["Randers", "DK_0DKRAN", "OTH_FOR", "2022-Q2", 16000]]
+const euro='https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/mar_go_qm_dk?direct=IN&par_mar=RU&sinceTimePeriod=2022-Q2'
+const newsSteel='https://www.dailynorthern.com/42054/frederiksvaerk-steelworks-increased-russian-steel-imports-despite-eu-phaseout-plan/'
+const steelPort='https://danwatch.dk/oligarks-danske-virksomhed-gaar-fri-af-staalforbud/'
+const fishNews='https://fiskerforum.dk/dobbeltmoral-dansk-fiskeindustri/'
+const external=(href,text)=>`<a target="_blank" rel="noopener" href="${href}">${text}</a>`
+const portPeriod=y=>y==2026?t('Jan.–juni 2026','Jan–Jun 2026'):y==2022?t('Apr.–dec. 2022','Apr–Dec 2022'):String(y)
+const cargoName=c=>({OTH_IS:t('Jern og stål','Iron and steel'),DBK_OTH:t('Andet tørlastgods i bulk','Other dry bulk'),LBK_OTH:t('Andet flydende bulkgods','Other liquid bulk'),OTH_FOR:t('Skovprodukter','Forestry products')})[c]
+const portNote=()=>t('Eurostat afrunder bruttovægt pr. lasteområde og havn til tusinde ton. Delmængder kan derfor afvige fra totalen. En russisk lastehavn fastslår hverken varens oprindelse, køber eller pris. Kun større havne med en positiv registrering vises.','Eurostat rounds each loading region and port to thousands of tonnes. Parts may differ from totals. A Russian loading port does not establish origin, buyer or price. Only major ports with positive figures are shown.')
+function ports(){
+ if(annual)return annualPorts()
+ const items=portData.filter(r=>r[3].startsWith(year))
+ records=[...new Set(items.map(r=>r[1]))].map(code=>{
+ const list=items.filter(r=>r[1]===code).sort((a,b)=>b[3].localeCompare(a[3]))
+ return {name:list[0][0],code,list,tonnes:list.reduce((s,r)=>s+r[4],0),cargo:cargoName(list[0][2])}
+ }).sort((a,b)=>b.tonnes-a.tonnes)
+ $('options').innerHTML=portSwitch()+`<div class="filters tabs">${[2026,2025,2024,2023,2022].map(y=>`<button aria-pressed="${year===y}" onclick="year=${y};ports()">${y}</button>`).join('')}</div>
+ <p class="caption">${portPeriod(year)} · ${t('Fra russiske havne til danske havne','From Russian ports to Danish ports')} · ${t('Bruttovægt i ton','Gross weight in tonnes')}</p>`
+ headers=[t('Havn','Port'),t('Godstype','Cargo'),t('I alt (ton)','Total (tonnes)'),t('Kvartaler med data','Reported quarters')]
+ rows=records.map(r=>[r.name,r.cargo,r.tonnes,r.list.map(x=>x[3].slice(-2)).join(', ')])
+ $('result').innerHTML=`<div class="table trade ports"><div class="row heading">${headers.map(h=>'<span>'+h+'</span>').join('')}</div>${rows.map((r,i)=>`<button class="row" onclick="portDetail(${i})">${r.map((v,j)=>`<span data-label="${headers[j]}">${j===2?fmt(v):v}</span>`).join('')}<span class="chev">›</span></button>`).join('')}</div>
+ <p class="foot">${portNote()} ${t('Vælg en havn for at se kvartalstal. Første hele kvartal efter 24. februar 2022 er andet kvartal.','Select a port for quarterly data. Q2 is the first full quarter after 24 February 2022.')} ${external(euro,'Eurostat · MAR_GO_QM_DK')}</p>
+ ${year===2026?`<article class="portcard"><small>${t('VIRKSOMHED OG HAVN','COMPANY AND PORT')}</small><h2>NLMK DanSteel A/S</h2>
+ <p>${t('Danwatch beskriver stålværkets egen havn i Frederiksværk. I december 2026 omtalte Daily Northern med henvisning til DR fortsatte stålleverancer fra Rusland. Godset blev lastet i russiske havne ved Den Finske Bugt. De 246.000 ton er havnens samlede godsmængde fra russiske havne i første halvår. Virksomhedens købsværdi og antal køb er ukendte.','Danwatch identifies the mill’s own harbour in Frederiksværk. In December 2026 Daily Northern, citing DR, reported continued steel deliveries from Russia. The cargo was loaded at Russian ports on the Gulf of Finland. The 246,000 tonnes represent the port’s total inbound cargo from Russian ports in the first half. Company purchase value and count are unknown.')}</p>
+ <div class="filters">${external(steelPort,'Danwatch · 16.03.2022')}${external(newsSteel,'Daily Northern · 08.12.2026')}</div></article>`:''}`
+}
+function portDetail(i){
+ if(annual)return annualDetail(i)
+ const r=records[i]
+ show(r.name,`<p>${portPeriod(year)} · ${r.cargo}</p>${r.list.map(x=>`<div class="quarter"><b>${x[3]}</b><span>${areaText(r.code,x[3])}</span><span>${fmt(x[4])} ${t('ton','tonnes')}</span></div>`).join('')}<p>${portNote()}</p>${external(euro+'&rep_mar='+r.code+'&cargo='+r.list[0][2],'Eurostat · '+r.code)}${[5,6].filter(n=>r.list.some(x=>areas[r.code+x[3]]?.some(a=>a[0]===n))).map(n=>external(euro.replace('=RU&','=RU_'+n+'&')+'&rep_mar='+r.code+'&cargo=TOTAL',area(n))).join('')}`)
+}
+const annualSource='https://api.statbank.dk/v1/data/SKIB44/CSV?lang=en&LAND=RU&RET=1186&HAVN=*&Tid=2022,2023,2024,2025'
+function area(n){return n===5?t('Den Finske Bugt','Gulf of Finland'):t('Øvrige russiske Østersøhavne','Other Russian Baltic ports')}
+function areaText(code,q){
+ const parts=areas[code+q]||[]
+ return parts.map(([n,v])=>area(n)+(parts.length>1?' ('+fmt(v)+' t)':'')).join(' · ')
+}
+function portSwitch(){
+ return `<div class="filters tabs dataModes"><button aria-pressed="${!annual}" onclick="annual=false;ports()">${t('Kvartaler · Eurostat','Quarterly · Eurostat')}</button><button aria-pressed="${annual}" onclick="annual=true;ports()">${t('Hele år · Danmarks Statistik','Full years · Statistics Denmark')}</button></div>`
+}
+function annualNote(){
+ return t('SKIB44 viser gods losset fra russiske havne i hele kalenderår. 2022 omfatter også tiden før 24. februar. Afrunding kan give små forskelle. Læg ikke tallene sammen med Eurostats kvartalstal. Havnens navn identificerer ikke køberen.','SKIB44 covers cargo unloaded from Russian ports for full calendar years. 2022 includes dates before 24 February. Figures are rounded. Do not add them to Eurostat quarterly totals. A port name does not identify the buyer.')
+}
+function annualPorts(){
+ const total=skib.find(([name,y])=>name==='SEAPORTS TOTAL'&&y===annualYear)[2]
+ records=skib.filter(([name,y])=>name!=='SEAPORTS TOTAL'&&y===annualYear).sort((a,b)=>b[2]-a[2])
+ headers=[t('Havn','Port'),t('År','Year'),t('Losset (ton)','Unloaded (tonnes)'),t('Andel','Share')]
+ rows=records.map(([name,y,v])=>[name,y,v,fmt(v/total*100,1)+'%'])
+ $('options').innerHTML=portSwitch()+`<div class="filters tabs">${[2025,2024,2023,2022].map(y=>`<button aria-pressed="${y===annualYear}" onclick="annualYear=${y};ports()">${y}</button>`).join('')}</div>
+ <p class="caption">${annualYear} · ${records.length} ${t('havne med registreret gods','ports with recorded cargo')} · ${fmt(total)} ${t('ton i alt','tonnes total')}</p><aside>${annualNote()}</aside>`
+ $('result').innerHTML=`<div class="table trade ports"><div class="row heading">${headers.map(h=>'<span>'+h+'</span>').join('')}</div>${rows.map((r,i)=>`<button class="row" onclick="annualDetail(${i})">${r.map((v,j)=>`<span data-label="${headers[j]}">${j===2?fmt(v):v}</span>`).join('')}<span class="chev">›</span></button>`).join('')}</div><p class="foot">${external(annualSource,'Danmarks Statistik · SKIB44 (CSV)')} · ${t('Vælg en havn for at se alle år med registreret gods.','Select a port to see all years with recorded cargo.')}</p>`
+}
+function annualDetail(i){
+ const name=records[i][0]
+ show(name,`<p>${annualNote()}</p>${skib.filter(r=>r[0]===name).sort((a,b)=>b[1]-a[1]).map(r=>`<div class="quarter"><b>${r[1]}</b><span>${fmt(r[2])} ${t('ton','tonnes')}</span></div>`).join('')}${external(annualSource,'Danmarks Statistik · SKIB44 (CSV)')}`)
+}

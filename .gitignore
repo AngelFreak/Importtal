@@ -1,0 +1,7 @@
+.agents/
+.aws/
+.claude-flow/
+.codex/
+.openai/
+.swarm/
+.env*

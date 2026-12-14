@@ -11,7 +11,7 @@ services:
       - ./sites:/etc/caddy/sites:ro
       - caddy_data:/data
       - caddy_config:/config
-    networks: [frontend]
+    networks: [frontend, statistik]
 
   importtal:
     build: .
@@ -24,6 +24,9 @@ services:
 networks:
   frontend:
     name: micro-sites
+  statistik:
+    name: statistik-backend
+    internal: true
 
 volumes:
   caddy_data:
